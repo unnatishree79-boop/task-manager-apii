@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; padding:0; background:#f4f5f7; font-family:Arial, Helvetica, sans-serif; color:#1f2933;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f7; padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid #e4e7eb;">
+          <tr>
+            <td style="background:{% if overdue %}#c0392b{% else %}#2d6cdf{% endif %}; padding:20px 28px; color:#ffffff; font-size:18px; font-weight:bold;">
+              {% if overdue %}⚠️ Task overdue{% else %}⏰ Task due soon{% endif %}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 16px;">Hi {{ username }},</p>
+              <p style="margin:0 0 16px;">
+                {% if overdue %}The following task is now overdue:{% else %}The following task is due soon:{% endif %}
+              </p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e4e7eb; border-radius:6px;">
+                <tr>
+                  <td style="padding:16px 18px;">
+                    <p style="margin:0 0 6px; font-size:16px; font-weight:bold;">{{ task.title }}</p>
+                    <p style="margin:0 0 4px; font-size:14px; color:#52606d;">
+                      Due: {{ task.due_date|date:"l, j M Y, H:i T" }}
+                    </p>
+                    <p style="margin:0; font-size:13px; color:#52606d;">
+                      Priority: {{ task.get_priority_display }} &nbsp;•&nbsp; Status: {{ task.get_status_display }}
+                    </p>
+                    {% if task.description %}
+                    <p style="margin:12px 0 0; font-size:14px;">{{ task.description }}</p>
+                    {% endif %}
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:24px 0 0; font-size:14px; color:#52606d;">
+                Log in to your Task Manager to update or complete it.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 28px; background:#f9fafb; font-size:12px; color:#9aa5b1;">
+              You're receiving this because you have a task with an approaching due date.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

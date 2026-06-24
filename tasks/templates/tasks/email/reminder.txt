@@ -1,0 +1,14 @@
+Hi {{ username }},
+
+{% if overdue %}This task is overdue:{% else %}This task is due soon:{% endif %}
+
+  {{ task.title }}
+  Due: {{ task.due_date|date:"l, j M Y, H:i T" }}
+  Priority: {{ task.get_priority_display }}
+  Status: {{ task.get_status_display }}
+{% if task.description %}
+  {{ task.description }}
+{% endif %}
+Log in to your Task Manager to update or complete it.
+
+— Task Manager

@@ -1,0 +1,75 @@
+### Task Manager API — runnable request collection
+### Use with VS Code "REST Client" or JetBrains HTTP Client.
+### Run signup/login first, copy the returned token into @token below.
+
+@baseUrl = http://127.0.0.1:8000/api
+@token = PASTE_TOKEN_HERE
+
+### Sign up (returns token + user)
+POST {{baseUrl}}/signup/
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "email": "alice@example.com",
+  "password": "s3curePass!"
+}
+
+### Log in (returns token + user)
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "s3curePass!"
+}
+
+### List my tasks (paginated)
+GET {{baseUrl}}/tasks/
+Authorization: Token {{token}}
+
+### List with filters (status, priority, search)
+GET {{baseUrl}}/tasks/?status=pending&priority=high&search=report
+Authorization: Token {{token}}
+
+### Create a task
+POST {{baseUrl}}/tasks/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "title": "Write progress report",
+  "description": "Cover Q2 milestones",
+  "due_date": "2030-01-01T17:00:00Z",
+  "priority": "high",
+  "status": "pending"
+}
+
+### Task detail
+GET {{baseUrl}}/tasks/1/
+Authorization: Token {{token}}
+
+### Full update (PUT)
+PUT {{baseUrl}}/tasks/1/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "title": "Write progress report (v2)",
+  "description": "Cover Q2 + Q3",
+  "due_date": "2030-01-02T17:00:00Z",
+  "priority": "medium",
+  "status": "in_progress"
+}
+
+### Mark complete (lightweight PATCH action)
+PATCH {{baseUrl}}/tasks/1/complete/
+Authorization: Token {{token}}
+
+### Delete a task
+DELETE {{baseUrl}}/tasks/1/
+Authorization: Token {{token}}
+
+### Log out (invalidates the token)
+POST {{baseUrl}}/logout/
+Authorization: Token {{token}}

@@ -1,0 +1,13 @@
+# Core
+Django==5.2.15
+djangorestframework==3.17.1
+python-dotenv==1.2.2
+
+# Production serving / config
+gunicorn==26.0.0
+whitenoise==6.12.0
+dj-database-url==3.1.2
+
+# PostgreSQL driver — needed only when DATABASE_URL points at Postgres.
+# Uncomment for production (Render/Railway):
+# psycopg2-binary==2.9.10

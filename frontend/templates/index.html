@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager · Sign in</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1 class="brand">✓ Task Manager</h1>
+    <p class="subtitle">Stay on top of what's due.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-target="login-form">Log in</button>
+      <button class="tab" data-target="signup-form">Sign up</button>
+    </div>
+
+    <form id="login-form" class="auth-form" novalidate>
+      <label>Username
+        <input name="username" type="text" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="error" id="login-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <form id="signup-form" class="auth-form hidden" novalidate>
+      <label>Username
+        <input name="username" type="text" autocomplete="username" required>
+      </label>
+      <label>Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="new-password" required>
+      </label>
+      <p class="error" id="signup-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+  </main>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}"></script>
+</body>
+</html>

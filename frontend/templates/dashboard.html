@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager · Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <h1 class="brand">✓ Task Manager</h1>
+    <div class="topbar-right">
+      <span id="greeting" class="greeting"></span>
+      <button id="logout-btn" class="btn btn-ghost">Log out</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel add-panel">
+      <h2>Add a task</h2>
+      <form id="add-task-form" novalidate>
+        <label>Title
+          <input name="title" type="text" maxlength="200" required>
+        </label>
+        <label>Description
+          <textarea name="description" rows="2"></textarea>
+        </label>
+        <label>Due date
+          <input name="due_date" type="datetime-local" required>
+        </label>
+        <div class="row">
+          <label>Priority
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="pending" selected>Pending</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <p class="error" id="add-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary">Add task</button>
+      </form>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="list-controls">
+        <div class="filters">
+          <button class="filter-btn active" data-status="">All</button>
+          <button class="filter-btn" data-status="pending">Pending</button>
+          <button class="filter-btn" data-status="in_progress">In Progress</button>
+          <button class="filter-btn" data-status="completed">Completed</button>
+        </div>
+        <input id="search-input" type="search" placeholder="Search title or description…">
+      </div>
+
+      <p class="error" id="list-error" role="alert"></p>
+      <p id="empty-state" class="empty hidden">No tasks here yet. Add one to get started.</p>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+  </main>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>
